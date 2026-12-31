@@ -21,6 +21,9 @@ export interface PlayerRank {
   lastActive: number;
 }
 
+export type LeaderboardEntry = Pick<PlayerRank, 'publicKey' | 'currentRank' | 'elo' | 'wins' | 'losses' |
+  'winStreak' | 'gamesPlayed' | 'totalEarnings' | 'lastActive'> & { rank: number };
+
 export interface AnnualTournament {
   year: number;
   startDate: number;
@@ -417,12 +420,12 @@ class RankingSystem {
     return this.rankColors[rank];
   }
 
-  getLeaderboard(limit: number = 50): any[] {
+  getLeaderboard(limit: number = 50): LeaderboardEntry[] {
     try {
       // Try to get from cache first
       const cachedData = safeLocalStorage.getItem(this.LEADERBOARD_STORAGE_KEY);
       if (cachedData) {
-        const cached = safeJSONParse(cachedData, []);
+        const cached = safeJSONParse<LeaderboardEntry[]>(cachedData, []);
         if (cached.length > 0) {
           return cached.slice(0, limit);
         }
@@ -477,7 +480,7 @@ class RankingSystem {
   getCurrentTournament(): AnnualTournament | null {
     try {
       const tournamentsData = safeLocalStorage.getItem(this.TOURNAMENTS_STORAGE_KEY);
-      const tournaments = tournamentsData ? safeJSONParse(tournamentsData, {}) : {};
+      const tournaments = safeJSONParse<Record<string, AnnualTournament>>(tournamentsData, {});
       
       const currentYear = new Date().getFullYear();
       return tournaments[currentYear] || null;
@@ -507,7 +510,7 @@ class RankingSystem {
       };
       
       const tournamentsData = safeLocalStorage.getItem(this.TOURNAMENTS_STORAGE_KEY);
-      const tournaments = tournamentsData ? safeJSONParse(tournamentsData, {}) : {};
+      const tournaments = safeJSONParse<Record<string, AnnualTournament>>(tournamentsData, {});
       tournaments[currentYear] = tournament;
       
       const tournamentsDataStr = safeJSONStringify(tournaments);
@@ -537,9 +540,9 @@ class RankingSystem {
   getTournamentHistory(): AnnualTournament[] {
     try {
       const tournamentsData = safeLocalStorage.getItem(this.TOURNAMENTS_STORAGE_KEY);
-      const tournaments = tournamentsData ? safeJSONParse(tournamentsData, {}) : {};
+      const tournaments = safeJSONParse<Record<string, AnnualTournament>>(tournamentsData, {});
       
-      return Object.values(tournaments).sort((a: any, b: any) => b.year - a.year);
+      return Object.values(tournaments).sort((a, b) => b.year - a.year);
     } catch (error) {
       console.error('Error getting tournament history:', error);
       return [];

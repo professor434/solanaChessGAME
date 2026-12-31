@@ -447,6 +447,6 @@ export function isGameOver(gameState: GameState): { isGameOver: boolean; result:
 }
 
 export function getGameResult(gameState: GameState): string {
-  const { isGameOver, result } = isGameOver(gameState);
-  return isGameOver ? result : 'Game in progress';
+  const { isGameOver: finished, result } = isGameOver(gameState);
+  return finished ? result : 'Game in progress';
 }

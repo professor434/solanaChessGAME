@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Trophy, Medal, Crown, Star, Gift, Calendar, Users, TrendingUp } from 'lucide-react';
-import { rankingSystem, PlayerRank, AnnualTournament, RANKS } from '@/lib/ranking-system';
+import { rankingSystem, PlayerRank, LeaderboardEntry, AnnualTournament, RANKS } from '@/lib/ranking-system';
 
 interface RankingDisplayProps {
   playerPublicKey: string;
@@ -14,7 +14,7 @@ interface RankingDisplayProps {
 
 export default function RankingDisplay({ playerPublicKey, onClose }: RankingDisplayProps) {
   const [playerRank, setPlayerRank] = useState<PlayerRank | null>(null);
-  const [leaderboard, setLeaderboard] = useState<PlayerRank[]>([]);
+  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
   const [currentTournament, setCurrentTournament] = useState<AnnualTournament | null>(null);
   const [tournamentHistory, setTournamentHistory] = useState<AnnualTournament[]>([]);
 
@@ -117,7 +117,7 @@ export default function RankingDisplay({ playerPublicKey, onClose }: RankingDisp
                       <div className="text-sm text-gray-600">Global Rank</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-purple-600">{playerRank.totalGames}</div>
+                      <div className="text-2xl font-bold text-purple-600">{playerRank.gamesPlayed}</div>
                       <div className="text-sm text-gray-600">Games Played</div>
                     </div>
                   </div>
@@ -155,7 +155,7 @@ export default function RankingDisplay({ playerPublicKey, onClose }: RankingDisp
                   {/* Win Rate */}
                   <div className="text-center">
                     <div className="text-lg font-bold">
-                      {playerRank.totalGames > 0 ? ((playerRank.wins / playerRank.totalGames) * 100).toFixed(1) : 0}%
+                      {playerRank.gamesPlayed > 0 ? ((playerRank.wins / playerRank.gamesPlayed) * 100).toFixed(1) : 0}%
                     </div>
                     <div className="text-sm text-gray-600">Win Rate</div>
                   </div>
@@ -187,7 +187,7 @@ export default function RankingDisplay({ playerPublicKey, onClose }: RankingDisp
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <TrendingUp className="h-5 w-5" />
-                    Global Leaderboard
+                    Practice Leaderboard
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
