@@ -6,7 +6,10 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint --quiet ./src",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "node server/index.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node --test tests/devices.e2e.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
@@ -44,6 +47,7 @@
     "@solana/web3.js": "^1.98.4",
     "@supabase/supabase-js": "^2.50.3",
     "@tanstack/react-query": "^5.56.2",
+    "chess.js": "1.4.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.0.0",
@@ -90,6 +94,10 @@
     "tailwindcss": "^3.4.11",
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.0.1",
-    "vite": "^5.4.1"
+    "vite": "^5.4.1",
+    "playwright": "1.62.1"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

@@ -44,7 +44,7 @@ export const safeJSONParse = <T>(value: string | null, fallback: T): T => {
   }
 };
 
-export const safeJSONStringify = (value: any): string | null => {
+export const safeJSONStringify = (value: unknown): string | null => {
   try {
     return JSON.stringify(value);
   } catch (error) {
